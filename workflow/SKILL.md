@@ -4,7 +4,7 @@ description: Query the official statistics of Catalonia (Idescat) correctly, eit
 license: CC BY 4.0
 metadata:
   author: idescat
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Idescat data workflow
@@ -69,6 +69,21 @@ statistic for population data unless the user explicitly asks for it.
      codes as values (e.g. `?SEX=F&COM=01,TOTAL`).
    - When you need the full dataset (≤ 20,000 cells), fetch it without
      filters.
+
+### Calculations
+
+NEVER add, subtract or compute percentages from the returned values
+yourself. Via the MCP server, use the calculation parameters of
+`get_table_data`/`render_table`: age-range filter expressions (`">=65"`,
+`"<16"`, `"16-64"`), `sum` (collapse a dimension's categories) and `derive`
+(`share`, `difference`, `percent_change`), and report the server's result,
+checking that the `extension.derived` codes and warnings match the question.
+The REST API has no calculation parameters: fetch the needed cells and
+compute in a deterministic environment (code), never mentally. Before
+summing, check additivity via `extension["%"]` on the metric dimension and
+use `TOTAL` as denominator for shares. NEVER add municipalities to build a
+comarca figure — use the comarca (`geo=com`) division, which already
+publishes the aggregate.
 
 ## 3. Data truthfulness and source (MANDATORY)
 
