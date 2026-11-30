@@ -1,0 +1,15 @@
+{
+	"name": "idescat",
+	"description": "Plugins published by Idescat (Institut d'Estadística de Catalunya)",
+	"owner": {
+		"name": "Institut d'Estadística de Catalunya (Idescat)",
+		"url": "https://www.idescat.cat"
+	},
+	"plugins": [
+		{
+			"name": "idescat",
+			"source": "./plugin/idescat",
+			"description": "Query the official statistics of Catalonia: Idescat MCP connector, skills and commands."
+		}
+	]
+}
