@@ -4,7 +4,7 @@ description: Read and interpret JSON-stat 2.0 datasets correctly. Use when worki
 license: CC BY 4.0
 metadata:
   author: idescat
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Reading JSON-stat datasets
@@ -79,6 +79,11 @@ Canonical sample to test against: https://json-stat.org/samples/order.json
 - Do not confuse `id` (the ordered dimension list) with any
   provider-specific identifiers such as a statistic's acronym or a table
   number.
+- Additivity is signalled by `extension["%"]` on the metric dimension (an
+  Idescat convention listing which metric categories can be summed); rates
+  and means are not additive.
+- `TOTAL` is the total code: never sum it together with its components —
+  either use `TOTAL` alone or sum the components, never both.
 
 ## Collections
 
