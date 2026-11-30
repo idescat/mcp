@@ -256,7 +256,7 @@ install (see [Installation](#claude-plugin-connector--skills--commands)):
 | --- | --- |
 | Connector | [`.mcp.json`](plugin/idescat/.mcp.json) pointing to `https://api.idescat.cat/mcp`. |
 | Skills | Copies of [`workflow`](plugin/idescat/skills/workflow/SKILL.md) and [`jsonstat`](plugin/idescat/skills/jsonstat/SKILL.md) (see [Agent skills](#agent-skills)). |
-| Commands | `/idescat:find` (statistics covering a topic), `/idescat:population` (population of a place), `/idescat:trend` (an indicator over time), `/idescat:compare` (an indicator across territories) and `/idescat:table` (what a statistic or table contains). |
+| Task skills (run as commands) | `/idescat:find` (statistics covering a topic), `/idescat:population` (population of a place), `/idescat:trend` (an indicator over time), `/idescat:compare` (an indicator across territories) and `/idescat:table` (what a statistic or table contains). |
 
 The plugin adds no code and stores nothing: it only issues read-only queries
 to the public endpoint.
