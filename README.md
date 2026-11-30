@@ -71,19 +71,40 @@ key (`serverUrl`, `url`, ...) and sometimes a `type`.
 Claude.ai (web and desktop apps) can reach the remote server directly as a
 **custom connector**, no configuration file needed.
 
-1. Open **Customize → Connectors** 
-2. Click **Add custom connector**.
-3. Fill in the fields:
-   - **Name:** `Idescat`
-   - **Remote MCP server URL:** `https://api.idescat.cat/mcp`
-4. Click **Add**. No authentication (OAuth / API key) is needed, since the data
-   is public.
-5. Back in a chat, enable the **Idescat** connector from the tools/attachments
-   menu. Its tools and resources are now available to the assistant.
-6. (Optional) In the connector's tool settings, switch each Idescat tool from
-   **Needs approval** to **Always allow** so the assistant can run them without
-   asking for confirmation every time. All the tools are read-only, so this is
-   safe.
+1. Open **Plugins** in the sidebar.
+2. Click **Add → Add custom connector**.
+3. Fill in the name (`Idescat`) and the server address
+   (`https://api.idescat.cat/mcp`), then click **Continue**.
+4. On the next screen keep the defaults (**No sign-in** is detected
+   automatically, since the data is public) and click **Add**.
+5. The connector's page opens, showing it as **Connected** with its tools.
+   (Optional) In its **Permissions** tab, set the selector to **Always allow**
+   if it shows another value (it covers all the tools at once), so the
+   assistant can run them without asking for confirmation every time. All the
+   tools are read-only, so this is safe.
+
+### Claude plugin (connector + skills + commands)
+
+The [`plugin/idescat`](plugin/idescat) directory is a
+[Claude plugin](https://code.claude.com/docs/en/plugins) that bundles the
+connector to this server with the two [agent skills](#agent-skills) and five
+commands, so Claude is both connected and told how to query the data
+correctly. See [Claude plugin](#claude-plugin) below for what it contains.
+
+- **Claude Code:** this repository is also a plugin marketplace
+  ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)):
+
+  ```bash
+  claude plugin marketplace add idescat/mcp
+  claude plugin install idescat@idescat
+  ```
+
+- **Claude.ai (web and desktop apps):** download `idescat-plugin.zip` from
+  the [latest release](https://github.com/idescat/mcp/releases/latest), open
+  **Plugins** in the sidebar, click **Add → Upload plugin** and select the
+  file. Then connect
+  the **Idescat** connector from the plugin's Connectors tab. No sign-in is
+  needed.
 
 ### Claude Desktop and stdio-only clients (bridge with `mcp-remote`)
 
@@ -226,6 +247,20 @@ website and advertised in the [ARD manifest](#discovery-agentic-resource-discove
 | `jsonstat` | <https://www.idescat.cat/dev/api/taules/jsonstat/SKILL.md> | How to read JSON-stat 2.0 datasets: dimension index, row-major order, stride/offset arithmetic, `null` and `status` handling. Generic — useful with any JSON-stat producer. |
 | `workflow` | <https://www.idescat.cat/dev/api/taules/workflow/SKILL.md> | How to query Idescat data reliably (via this MCP server or the Tables API): choosing the statistic and territorial level, metadata-first flow, the 20,000-cell limit and filters, and mandatory source citation. |
 
+## Claude plugin
+
+[`plugin/idescat`](plugin/idescat) packages everything Claude needs in one
+install (see [Installation](#claude-plugin-connector--skills--commands)):
+
+| Component | Content |
+| --- | --- |
+| Connector | [`.mcp.json`](plugin/idescat/.mcp.json) pointing to `https://api.idescat.cat/mcp`. |
+| Skills | Copies of [`workflow`](plugin/idescat/skills/workflow/SKILL.md) and [`jsonstat`](plugin/idescat/skills/jsonstat/SKILL.md) (see [Agent skills](#agent-skills)). |
+| Commands | `/idescat:find` (statistics covering a topic), `/idescat:population` (population of a place), `/idescat:trend` (an indicator over time), `/idescat:compare` (an indicator across territories) and `/idescat:table` (what a statistic or table contains). |
+
+The plugin adds no code and stores nothing: it only issues read-only queries
+to the public endpoint.
+
 ## Repository files
 
 The following files define the server's guidance and resources and are served,
@@ -254,6 +289,9 @@ The repository also includes:
   **[`workflow/SKILL.md`](workflow/SKILL.md)** — the two
   [agent skills](#agent-skills), also published on the website under
   `https://www.idescat.cat/dev/api/taules/`.
+- **[`plugin/idescat`](plugin/idescat)** — the [Claude plugin](#claude-plugin),
+  and **[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)**,
+  which lets Claude Code install it straight from this repository.
 
 ## Discovery (Agentic Resource Discovery)
 
