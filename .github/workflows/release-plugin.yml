@@ -1,0 +1,38 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - "plugin-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the plugin version
+        run: |
+          version=$(node -p "require('./plugin/idescat/.claude-plugin/plugin.json').version")
+          if [ "$GITHUB_REF_NAME" != "plugin-v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match plugin.json version $version"
+            exit 1
+          fi
+
+      - name: Check that the plugin skills are in sync
+        run: node plugin/sync-skills.js --check
+
+      - name: Build the ZIP
+        run: node plugin/sync-skills.js --zip
+
+      - name: Attach the ZIP to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --title "Idescat plugin for Claude ${GITHUB_REF_NAME#plugin-v}" --generate-notes
+          fi
+          gh release upload "$GITHUB_REF_NAME" plugin/idescat-plugin.zip --clobber
