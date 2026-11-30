@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "idescat": {
+      "type": "http",
+      "url": "https://api.idescat.cat/mcp"
+    }
+  }
+}
