@@ -1,7 +1,7 @@
 {
   "name": "idescat",
   "displayName": "Idescat",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Query the official statistics of Catalonia published by Idescat (population, GDP, employment and more) from a conversation, with a connector to the Idescat MCP server and skills for choosing the right statistic, reading JSON-stat and citing sources.",
   "author": {
     "name": "Institut d'Estadística de Catalunya (Idescat)",
