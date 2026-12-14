@@ -1,10 +1,9 @@
 ---
 name: table
 description: Explain what an Idescat statistic or table contains before downloading any data
-argument-hint: <statistic acronym, e.g. censph> [table number]
 ---
 
-The user wants to explore: $ARGUMENTS
+The user wants to explore what an Idescat statistic (by acronym, for example censph) or one of its tables contains.
 
 Follow the `workflow` skill:
 

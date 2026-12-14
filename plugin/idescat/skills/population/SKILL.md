@@ -1,10 +1,9 @@
 ---
 name: population
 description: Show the population of a place in Catalonia (Catalonia, province, comarca or municipality)
-argument-hint: <territory, e.g. Girona, Garrotxa, Catalonia> [year or "evolution"]
 ---
 
-The user wants population figures for: $ARGUMENTS
+The user wants population figures for a place in Catalonia (for example Girona, Garrotxa or Catalonia), optionally for a given year or as an evolution over time.
 
 Follow the `workflow` skill:
 

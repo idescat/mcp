@@ -1,10 +1,9 @@
 ---
 name: trend
 description: Show how an Idescat indicator has changed over time for a territory, with a chart
-argument-hint: <indicator> in <territory>, e.g. "GDP in Catalonia", "unemployment in Barcelona"
 ---
 
-The user wants a time series for: $ARGUMENTS
+The user wants a time series of an indicator for a territory (for example GDP in Catalonia or unemployment in Barcelona).
 
 Follow the `workflow` skill:
 

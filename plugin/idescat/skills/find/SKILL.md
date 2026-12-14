@@ -1,10 +1,9 @@
 ---
 name: find
 description: Find which Idescat statistics cover a topic and at which territorial levels
-argument-hint: <topic, e.g. unemployment, tourism, housing prices>
 ---
 
-The user wants to know which official Idescat statistics cover this topic: $ARGUMENTS
+The user wants to know which official Idescat statistics cover a topic (for example unemployment, tourism or housing prices).
 
 Follow the `workflow` skill:
 

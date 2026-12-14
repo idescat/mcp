@@ -1,10 +1,9 @@
 ---
 name: compare
 description: Compare an Idescat indicator across several territories (comarques, municipalities, provinces)
-argument-hint: <indicator> for <territory A>, <territory B>, ... e.g. "population for Barcelona, Girona, Lleida"
 ---
 
-The user wants a comparison for: $ARGUMENTS
+The user wants to compare an indicator across several territories (for example population for Barcelona, Girona and Lleida).
 
 Follow the `workflow` skill:
 
