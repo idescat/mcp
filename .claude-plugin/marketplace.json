@@ -9,7 +9,8 @@
 		{
 			"name": "idescat",
 			"source": "./plugin/idescat",
-			"description": "Query the official statistics of Catalonia: Idescat MCP connector, skills and commands."
+			"description": "Query the official statistics of Catalonia: Idescat MCP connector and skills."
 		}
 	]
 }
+
