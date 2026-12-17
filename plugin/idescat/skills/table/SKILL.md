@@ -3,7 +3,7 @@ name: table
 description: Explain what an Idescat statistic or table contains before downloading any data
 ---
 
-The user wants to explore what an Idescat statistic (by acronym, for example censph) or one of its tables contains.
+The user wants to explore what an Idescat statistic (by acronym, for example censp) or one of its tables contains.
 
 Follow the `workflow` skill:
 
