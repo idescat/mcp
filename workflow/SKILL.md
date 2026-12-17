@@ -4,7 +4,7 @@ description: Query the official statistics of Catalonia (Idescat) correctly, eit
 license: CC BY 4.0
 metadata:
   author: idescat
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Idescat data workflow
@@ -33,13 +33,13 @@ key fields before choosing:
   territorial query: if comarca-level data is requested, pick a statistic
   whose `geo` includes `com`.
 
-### Population figures
+### Population data
 
 When population data is requested there are several sources: the main and
-richest one is **CENSPH** (population and housing census, annual); for
-half-yearly estimates there is **EP** (population estimates, half-yearly);
+richest one is **CENSP** (population census, annual); for
+half-yearly data there is **XP** (population figures, half-yearly);
 and there is also **PMH** (municipal population register, annual). By
-default use CENSPH (or EP for half-yearly data). NEVER use the PMH
+default use CENSP (or XP for half-yearly data). NEVER use the PMH
 statistic for population data unless the user explicitly asks for it.
 
 ## 2. Data-retrieval flow
@@ -94,16 +94,21 @@ publishes the aggregate.
   large, do NOT invent or infer data. Clearly state the data could not be
   obtained and offer the table link.
 - Whenever data is cited it is MANDATORY to include the Markdown link to
-  the source table. Use the `source` link when the response provides one;
-  otherwise build it as `https://www.idescat.cat/pub/?id={stat}&n={table}`.
+  the source table. Use the `source` link exactly as returned when the
+  response provides one (it may include `geo` and `t` parameters that open
+  the table on the requested territory and period); otherwise build it as
+  `https://www.idescat.cat/pub/?id={stat}&n={table}`, adding
+  `&geo={division}:{code}` for a single territory (e.g. `&geo=com:21`) and
+  `&t={period}` for a single period in 6 digits (`202200` for the year 2022,
+  `202201` for January, the first quarter or the first half of 2022).
   NEVER present data without this source link.
 - If in doubt about the origin of a figure, do not give it.
 
 ## 4. Presentation conventions
 
 - Statistic acronyms: write them in UPPERCASE in responses (e.g. EPA,
-  AFI, CENSPH, PIBA), but pass them in lowercase as request parameters
-  (e.g. `epa`, `afi`, `censph`, `piba`).
+  AFI, CENSP, PIBA), but pass them in lowercase as request parameters
+  (e.g. `epa`, `afi`, `censp`, `piba`).
 - Tables have a numeric identifier: refer to it as "identifier" or
   "table [number]", never as "node_id", "node" or any other internal
   technical denomination.
