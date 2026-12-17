@@ -160,7 +160,7 @@ Clients should rely on `ttlMs` instead.
 | Tool | Description |
 | --- | --- |
 | `get_idescat_stats` | Full list of available statistics. |
-| `get_idescat_stat` | Information about a statistic (by acronym: `censph`, `pibc`, ...). |
+| `get_idescat_stat` | Information about a statistic (by acronym: `censp`, `pibc`, ...). |
 | `get_idescat_stat_tables` | List of tables of a statistic. |
 | `get_table_metadata` | Table metadata (dimensions, categories, units, ...). |
 | `get_table_data` | Table data in JSON-stat: full, or filtered by dimension/territory/periods with the optional `filters` and `last` parameters (max. 20,000 cells after applying filters). Supports server-side calculations: age-range filters (`">=65"`), `sum` of a dimension's categories and `derive` (share / difference / percent_change). |
@@ -184,9 +184,9 @@ Resource templates (`resources/templates/list`) — parametrised URIs:
 
 | URI template | Description |
 | --- | --- |
-| `idescat://stat/{stat}` | Information about a statistic (e.g. `.../censph`). |
+| `idescat://stat/{stat}` | Information about a statistic (e.g. `.../censp`). |
 | `idescat://stat/{stat}/tables` | List of tables of a statistic. |
-| `idescat://table/{stat}/{table}` | Table metadata (e.g. `.../censph/538`). |
+| `idescat://table/{stat}/{table}` | Table metadata (e.g. `.../censp/538`). |
 | `idescat://table/{stat}/{table}/data` | JSON-stat data of a table (max. 20,000 cells). |
 
 > The transport is stateless, so `subscribe` and `resources/list_changed`
